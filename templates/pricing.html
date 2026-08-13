@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Pricing — SoleCHA{% endblock %}
+{% block body %}
+<main class="pricing-page">
+  <div class="section-head">
+    <span class="eyebrow">Simple pricing</span>
+    <h1>One plan. No clutter.</h1>
+    <p>For your SoleCHA controlled testing API.</p>
+  </div>
+
+  <section class="pricing-grid">
+    <article class="price-card glass featured-plan">
+      <div class="plan-top">
+        <span class="badge-plan">PRO</span>
+        <h2>200 / day</h2>
+        <p>Up to {{ plan_daily_limit }} controlled test requests per day.</p>
+      </div>
+
+      <div class="price"><strong>${{ plan_price_usd }}</strong><span>/ month</span></div>
+
+      <div class="plan-features">
+        <span>✓ {{ plan_daily_limit }} requests per day</span>
+        <span>✓ API key access</span>
+        <span>✓ Credits dashboard</span>
+        <span>✓ Request history</span>
+        <span>✓ Litecoin payment</span>
+      </div>
+
+      {% if current_user %}
+        <a class="btn primary full" href="{{ url_for('checkout') }}">Pay with Litecoin</a>
+      {% else %}
+        <a class="btn primary full" href="{{ url_for('register') }}">Create account</a>
+      {% endif %}
+    </article>
+  </section>
+</main>
+{% endblock %}

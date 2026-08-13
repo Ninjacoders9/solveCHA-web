@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — SoleCHA{% endblock %}
+{% block body %}
+<main class="dashboard-layout">
+  <aside class="sidebar glass">
+    <div class="user-card">
+      {% if current_user.avatar_url %}
+      <img class="google-avatar" src="{{ current_user.avatar_url }}" alt="">
+      {% else %}
+      <img src="{{ url_for('static', filename='img/mascot.png') }}" alt="">
+      {% endif %}
+      <div><b>{{ current_user.username }}</b><span>{{ current_user.email }}</span></div>
+    </div>
+    <a class="side-link active" href="#overview">Overview</a>
+    <a class="side-link" href="#keys">API keys</a>
+        <a class="side-link" href="{{ url_for('docs') }}">Documentation</a>
+  </aside>
+
+  <section class="dashboard-main">
+    <div class="dashboard-head">
+      <div><span class="eyebrow">Control center</span><h1>Developer dashboard</h1></div>
+      <button class="btn primary" onclick="document.querySelector('#keyModal').showModal()">+ New API key</button>
+    </div>
+
+    <div id="overview" class="stats-grid">
+      <div class="stat glass"><span>Active keys</span><strong>{{ keys|selectattr('revoked','equalto',0)|list|length }}</strong><small>Ready to use</small></div>
+      <div class="stat glass"><span>Total keys</span><strong>{{ keys|length }}</strong><small>Created</small></div>
+      <div class="stat glass"><span>Account</span><strong>Active</strong><small>{{ current_user.username }}</small></div>
+      <div class="stat glass"><span>API prefix</span><strong>sc_</strong><small>SoleCHA keys</small></div>
+    </div>
+
+    <section id="keys" class="panel glass">
+      <div class="panel-head"><div><span class="eyebrow">Credentials</span><h2>API keys</h2></div></div>
+
+      <div id="newKeyReveal" class="secret hidden">
+        <div><b>Copy this key now.</b><span>For security, it is shown once.</span></div>
+        <code id="newKeyValue"></code>
+        <button id="copyNewKey" class="btn ghost">Copy</button>
+      </div>
+
+      <div class="rows">
+        {% if keys %}
+          {% for key in keys %}
+            <div class="key-row">
+              <div class="key-name"><b>{{ key.name }}</b><span>{{ key.prefix }}••••••••••••</span></div>
+              <span class="badge {{ 'danger' if key.revoked else 'ok' }}">{{ 'Revoked' if key.revoked else 'Active' }}</span>
+              <div class="key-actions">
+                {% if not key.revoked %}
+                <form method="post" action="{{ url_for('revoke_key', key_id=key.id) }}"><button>Revoke</button></form>
+                {% endif %}
+                <form method="post" action="{{ url_for('delete_key', key_id=key.id) }}"><button class="danger-text">Delete</button></form>
+              </div>
+            </div>
+          {% endfor %}
+        {% else %}
+          <div class="empty">
+            <img src="{{ url_for('static', filename='img/mascot.png') }}" alt="">
+            <b>No API keys yet.</b><span>Create your first developer key.</span>
+          </div>
+        {% endif %}
+      </div>
+    </section>
+
+    <section id="activity" class="panel glass">
+      <div class="panel-head"><div><span class="eyebrow">Logs</span><h2>Recent activity</h2></div></div>
+      <div class="rows">
+        {% if recent %}
+          {% for item in recent %}
+          <div class="activity-row">
+            <span class="event-icon">↯</span>
+            <div><b>{{ item.event }}</b><span>{{ item.provider or '—' }}</span></div>
+            <span class="badge {{ 'ok' if item.status == 'success' else 'danger' }}">{{ item.status }}</span>
+            <code>{{ item.latency_ms or 0 }}ms</code>
+          </div>
+          {% endfor %}
+        {% else %}
+          <div class="empty-line">No API activity yet. Try the status endpoint from the Docs page.</div>
+        {% endif %}
+      </div>
+    </section>
+  </section>
+</main>
+
+<dialog id="keyModal" class="modal glass">
+  <form method="post" action="{{ url_for('create_key') }}">
+    <div class="modal-head">
+      <div><span class="eyebrow">Credentials</span><h2>Create API key</h2></div>
+      <button type="button" onclick="this.closest('dialog').close()">×</button>
+    </div>
+    <label>Key name<input name="name" placeholder="Production" required></label>
+    <button class="btn primary full" type="submit">Generate key</button>
+  </form>
+</dialog>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(async () => {
+  try {
+    const r = await fetch("/api-keys/new");
+    const d = await r.json();
+    if (!d.key) return;
+    document.querySelector("#newKeyValue").textContent = d.key;
+    document.querySelector("#newKeyReveal").classList.remove("hidden");
+    document.querySelector("#copyNewKey").onclick = async () => {
+      await navigator.clipboard.writeText(d.key);
+      document.querySelector("#copyNewKey").textContent = "Copied";
+    };
+  } catch {}
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Payments — SoleCHA{% endblock %}
+{% block body %}
+<main class="admin-pay-page">
+  <div class="section-head left">
+    <span class="eyebrow">Owner</span>
+    <h1>Payment requests</h1>
+  </div>
+  <section class="panel glass">
+    <div class="payment-list">
+      {% for p in payments %}
+      <div class="payment-admin-row">
+        <div>
+          <b>{{ p.username }} · {{ p.email }}</b>
+          <span>${{ p.amount_usd }} · {{ p.payment_method }} · {{ p.status }}</span>
+          <code>{{ p.txid }}</code>
+        </div>
+        {% if p.status != 'approved' %}
+        <button class="btn primary approve-payment" data-id="{{ p.id }}">Approve</button>
+        {% endif %}
+      </div>
+      {% else %}
+      <div class="empty-line">No payments submitted.</div>
+      {% endfor %}
+    </div>
+  </section>
+</main>
+{% endblock %}
+{% block scripts %}
+<script>
+document.querySelectorAll(".approve-payment").forEach(btn => {
+  btn.onclick = async () => {
+    const r = await fetch(`/admin/payments/${btn.dataset.id}/approve`, {method:"POST"});
+    if (r.ok) location.reload();
+  };
+});
+</script>
+{% endblock %}

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}SoleCHA{% endblock %}</title>
+  <meta name="description" content="SoleCHA developer dashboard and CAPTCHA testing infrastructure.">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+
+  <nav class="nav glass">
+    <a class="brand" href="{{ url_for('home') }}">
+      <img src="{{ url_for('static', filename='img/mascot.png') }}" alt="SoleCHA">
+      <span>SoleCHA</span>
+    </a>
+    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">☰</button>
+    <div class="nav-links" id="mobileNav">
+      <a href="{{ url_for('home') }}#features">Features</a>
+      <a href="{{ url_for('pricing') }}">Pricing</a>
+      <a href="{{ url_for('docs') }}">Docs</a>
+      {% if current_user %}
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a class="pill subtle" href="{{ url_for('logout') }}">Logout</a>
+      {% else %}
+        <a href="{{ url_for('login') }}">Login</a>
+        <a class="pill" href="{{ url_for('register') }}">Get started</a>
+      {% endif %}
+    </div>
+  </nav>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-wrap">
+        {% for category, message in messages %}
+          <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  {% block body %}{% endblock %}
+
+  <footer>
+    <span>© 2026 SoleCHA</span>
+    <span>solvecha.com · Developer verification testing platform</span>
+  </footer>
+
+  <script>
+(() => {
+  const card = document.querySelector("#heroTilt");
+  if (!card || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  card.addEventListener("mousemove", (e) => {
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - .5;
+    const y = (e.clientY - r.top) / r.height - .5;
+    card.style.transform =
+      `perspective(1200px) rotateX(${-y * 8}deg) rotateY(${x * 10}deg) translateY(-2px)`;
+  });
+
+  card.addEventListener("mouseleave", () => {
+    card.style.transform = "perspective(1200px) rotateX(0deg) rotateY(0deg)";
+  });
+})();
+</script>
+<script>
+(() => {
+  const btn = document.querySelector("#mobileMenuBtn");
+  const nav = document.querySelector("#mobileNav");
+  if (btn && nav) {
+    btn.addEventListener("click", () => nav.classList.toggle("open"));
+    nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => nav.classList.remove("open")));
+  }
+})();
+</script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}API Docs — SoleCHA{% endblock %}
+{% block body %}
+<main class="docs-layout">
+  <aside class="docs-nav glass">
+    <span class="eyebrow">Documentation</span>
+    <a href="#auth">Authentication</a>
+    <a href="#status">Status endpoint</a>
+    <a href="#detect">Detection endpoint</a>
+    <a href="#errors">Errors</a>
+  </aside>
+
+  <section class="docs-main">
+    <div class="section-head left">
+      <span class="eyebrow">API reference</span>
+      <h1>SoleCHA developer API</h1>
+      <p>JSON endpoints for controlled CAPTCHA testing and detection workflows.</p>
+    </div>
+
+    <article id="auth" class="doc-card glass">
+      <h2>Authentication</h2>
+      <p>Send the generated key as a Bearer token.</p>
+      <pre>Authorization: Bearer sc_YOUR_API_KEY</pre>
+    </article>
+
+    <article id="status" class="doc-card glass">
+      <h2>GET /api/v1/status</h2>
+      <pre>curl https://solvecha.com/api/v1/status \
+  -H "Authorization: Bearer sc_YOUR_API_KEY"</pre>
+    </article>
+
+    <article id="detect" class="doc-card glass">
+      <h2>POST /api/v1/detect</h2>
+      <pre>curl -X POST https://solvecha.com/api/v1/detect \
+  -H "Authorization: Bearer sc_YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"provider":"hcaptcha","challenge_type":"drag-puzzle"}'</pre>
+    </article>
+
+    <article id="errors" class="doc-card glass">
+      <h2>Error response</h2>
+      <pre>{"ok":false,"error":"unauthorized"}</pre>
+    </article>
+  </section>
+</main>
+{% endblock %}

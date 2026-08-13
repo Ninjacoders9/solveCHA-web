@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Create account — SoleCHA{% endblock %}
+{% block body %}
+<main class="auth-shell">
+  <section class="auth-card google-auth-card glass">
+    <div class="auth-visual">
+      <div class="google-orbit orbit-a"></div>
+      <div class="google-orbit orbit-b"></div>
+      <img src="{{ url_for('static', filename='img/mascot.png') }}" alt="SoleCHA">
+    </div>
+    <span class="eyebrow">SoleCHA Account</span>
+    <h1>Create account with Google</h1>
+    <p class="auth-copy">Your new SoleCHA account will be linked to your verified Google identity. No separate SoleCHA password is required.</p>
+
+    {% if google_oauth_enabled %}
+      <a class="google-btn" href="{{ url_for('google_login') }}">
+        <span class="google-g">G</span>
+        <span>Continue with Google</span>
+        <span class="google-arrow">→</span>
+      </a>
+    {% else %}
+      <div class="warning-box">
+        Google sign-in is not configured. Add <code>GOOGLE_CLIENT_ID</code> and <code>GOOGLE_CLIENT_SECRET</code> on Render.
+      </div>
+    {% endif %}
+
+    <p class="auth-legal">By continuing, you agree to the account terms for this developer testing platform.</p>
+  </section>
+</main>
+{% endblock %}

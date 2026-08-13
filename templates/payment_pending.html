@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Payment Pending — SoleCHA{% endblock %}
+{% block body %}
+<main class="checkout-page">
+  <section class="checkout-card glass center-content">
+    <div class="pending-orb">⌛</div>
+    <span class="eyebrow">Payment submitted</span>
+    <h1>Verification pending</h1>
+    {% if payment %}
+      <p>Your LTC transaction has been submitted.</p>
+      <div class="payment-status-row"><span>Status</span><strong>{{ payment.status }}</strong></div>
+      <code class="tx-code">{{ payment.txid }}</code>
+    {% endif %}
+    <a class="btn ghost" href="{{ url_for('dashboard') }}">Back to dashboard</a>
+  </section>
+</main>
+{% endblock %}

@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}SoleCHA — solvecha.com{% endblock %}
+{% block body %}
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow chip domain-chip">
+  <span class="live-dot"></span>
+  <span class="domain-text">solvecha.com</span>
+  <span class="signal-ring"></span>
+</div>
+      <h1>Verification testing with a cleaner developer workflow.</h1>
+      <p class="lead">
+        SoleCHA gives you challenge detection, API credentials, API credentials, challenge detection, and a polished dashboard for controlled CAPTCHA testing environments.
+      </p>
+      <div class="actions">
+        <a class="btn primary" href="{{ url_for('register') }}">Create account</a><a class="btn ghost" href="{{ url_for('pricing') }}">View $5 plan</a>
+        <a class="btn ghost" href="{{ url_for('docs') }}">View API docs</a>
+      </div>
+      <div class="metric-row">
+        <div><b>sc_ keys</b><span>One-time secret reveal</span></div>
+        
+        <div><b>Glass UI</b><span>Purple + light blue</span></div>
+      </div>
+    </div>
+
+    <div class="hero-card glass tilt-card" id="heroTilt">
+      <div class="hero-grid-lines"></div>
+      <div class="hero-glow"></div>
+      <div class="orbital-ring ring-one"></div>
+      <div class="orbital-ring ring-two"></div>
+      <div class="mascot-wrap">
+        <img class="mascot" src="{{ url_for('static', filename='img/mascot.png') }}" alt="SoleCHA mascot">
+      </div>
+      <span class="floating one float-anim">API ready</span>
+      <span class="floating two float-anim delay-1">Detection online</span>
+      
+      <span class="scan-beam"></span>
+    </div>
+  </section>
+
+  <section id="features" class="section">
+    <div class="section-head">
+      <span class="eyebrow">Platform</span>
+      <h2>Everything important for the developer side.</h2>
+      <p>Accounts, API keys, usage tracking, documentation, and a clean testing workflow.</p>
+    </div>
+
+    <div class="feature-grid">
+      <article class="feature-box glass">
+        <div class="feature-top"><span class="feature-icon">⌁</span><span class="feature-number">01</span></div>
+        <h3>Challenge detection</h3>
+        <p>Record provider and challenge-type metadata from your controlled testing environment.</p>
+        <span class="feature-glow"></span>
+      </article>
+
+      <article class="feature-box glass">
+        <div class="feature-top"><span class="feature-icon">⌘</span><span class="feature-number">02</span></div>
+        <h3>API keys</h3>
+        <p>Create, revoke, and manage developer credentials from your account dashboard.</p>
+        <span class="feature-glow"></span>
+      </article>
+
+      <article class="feature-box glass">
+        <div class="feature-top"><span class="feature-icon">◌</span><span class="feature-number">03</span></div>
+        <h3>Challenge insights</h3>
+        <p>Inspect provider and challenge metadata from your test setup in a clean workflow.</p>
+        <span class="feature-glow"></span>
+      </article>
+
+      <article class="feature-box glass">
+        <div class="feature-top"><span class="feature-icon">↯</span><span class="feature-number">04</span></div>
+        <h3>Simple integration</h3>
+        <p>Bearer authentication with straightforward JSON responses for your application.</p>
+        <span class="feature-glow"></span>
+      </article>
+
+      <article class="feature-box glass">
+        <div class="feature-top"><span class="feature-icon">◇</span><span class="feature-number">05</span></div>
+        <h3>Developer dashboard</h3>
+        <p>Manage your account, subscription, API credentials, and controlled test environment.</p>
+        <span class="feature-glow"></span>
+      </article>
+
+      <article class="feature-box glass">
+        <div class="feature-top"><span class="feature-icon">✓</span><span class="feature-number">06</span></div>
+        <h3>Testing first</h3>
+        <p>Purpose-built for controlled CAPTCHA QA and integration testing workflows.</p>
+        <span class="feature-glow"></span>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="api-preview glass">
+      <div>
+        <span class="eyebrow">API</span>
+        <h2>Start with one request.</h2>
+        <p>Generate your API key in the dashboard and validate it instantly.</p>
+      </div>
+      <pre>curl https://solvecha.com/api/v1/status \
+  -H "Authorization: Bearer sc_YOUR_API_KEY"</pre>
+    </div>
+  </section>
+</main>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Pay with Litecoin — SoleCHA{% endblock %}
+{% block body %}
+<main class="checkout-page">
+  <section class="checkout-card glass">
+    <span class="eyebrow">Checkout</span>
+    <h1>Pro 200/day</h1>
+    <div class="checkout-price">${{ plan_price_usd }} <small>/ month</small></div>
+
+    <div class="payment-box">
+      <span>Payment method</span>
+      <strong>Litecoin (LTC)</strong>
+    </div>
+
+    {% if ltc_address %}
+    <div class="address-box">
+      <span>Send Litecoin to</span>
+      <code id="ltcAddress">{{ ltc_address }}</code>
+      <button type="button" class="btn ghost" onclick="navigator.clipboard.writeText(document.querySelector('#ltcAddress').textContent)">Copy address</button>
+    </div>
+    {% else %}
+    <div class="warning-box">
+      LTC payment address is not configured yet. Set <code>LTC_PAYMENT_ADDRESS</code> in Render.
+    </div>
+    {% endif %}
+
+    <form method="post" class="form checkout-form">
+      <label>Litecoin transaction ID
+        <input name="txid" placeholder="Paste your LTC transaction ID" required>
+      </label>
+      <button class="btn primary full" {% if not ltc_address %}disabled{% endif %}>I sent the payment</button>
+    </form>
+
+    <p class="checkout-note">Payment is marked pending until it is verified by the site administrator.</p>
+  </section>
+</main>
+{% endblock %}
